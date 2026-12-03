@@ -46,6 +46,13 @@ th{color:var(--muted);font-weight:600}
 .tw{overflow-x:auto}
 code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:13px}
 .note{color:var(--muted);font-size:13px;margin-top:8px}
+
+.chat{border-left:4px solid #3b5bdb}
+.btn[disabled]{background:#9aa5b1;cursor:not-allowed}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.on{background:#e2efda;color:#2e7d32}.off{background:#fff4ce;color:#7a5b00}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:28px}
+@media(max-width:900px){.cols3{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:20px 0 90px}
 </style>
 </head>
@@ -70,9 +77,15 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   <div class="tile"><div class="ic">?</div><b data-t="t4"></b><span data-t="t4d"></span></div>
  </div>
 
- <div class="cols">
+ <div class="cols3">
+  <div class="panel chat">
+   <h2><span data-t="xh"></span><span id="chatPill" class="pill off" data-t="soon"></span></h2>
+   <p data-t="xp"></p>
+   <ol><li data-t="x1"></li><li data-t="x2"></li><li data-t="x3"></li></ol>
+   <button class="btn" id="chatBtn" disabled data-t="xb"></button>
+  </div>
   <div class="panel call">
-   <h2 data-t="ch"></h2>
+   <h2><span data-t="ch"></span><span id="callPill" class="pill off" data-t="soon"></span></h2>
    <p data-t="cp"></p>
    <ol><li data-t="c1"></li><li data-t="c2"></li><li data-t="c3"></li><li data-t="c4"></li></ol>
    <p class="note" data-t="cn"></p>
@@ -92,10 +105,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
   <h2 data-t="uh"></h2>
   <p data-t="ud"></p>
   <div class="tw"><table>
-   <thead><tr><th data-t="un"></th><th data-t="ui"></th><th data-t="ue"></th></tr></thead>
+   <thead><tr><th data-t="un"></th><th data-t="ui"></th><th data-t="ue"></th><th data-t="up"></th></tr></thead>
    <tbody>
-    <tr><td>Alex Miller</td><td><code>u1001</code></td><td><code>alex.miller@example.com</code></td></tr>
-    <tr><td>Jamie Chen</td><td><code>u1002</code></td><td><code>jamie.chen@example.com</code></td></tr>
+    <tr><td>Alex Miller</td><td><code>u1001</code></td><td><code>alex.miller@example.com</code></td><td><code>+49 30 1234567</code></td></tr>
+    <tr><td>Jamie Chen</td><td><code>u1002</code></td><td><code>jamie.chen@example.com</code></td><td><code>+1 415 555 0102</code></td></tr>
    </tbody>
   </table></div>
   <p class="note" data-t="tip"></p>
@@ -109,8 +122,8 @@ const T={en:{portal:"IntraCore Service Portal",n1:"Home",n2:"Knowledge",n3:"My r
 h1:"How can we help you today?",sub:"Report an IT or facilities issue, follow up on a ticket, or talk to our virtual service desk agent Nina.",ph:"Search for help, e.g. VPN, printer, password",go:"Search",
 t1:"Report an issue",t1d:"Something broken or not working? Open a ticket.",t2:"Request something",t2d:"New hardware, software or access.",t3:"My tickets",t3d:"Check status, add a note or close a ticket.",t4:"Knowledge base",t4d:"Answers to common IT and facilities questions.",
 ch:"Call the Service Desk",cp:"Speak to Nina, our virtual agent, directly from your browser, in English or German.",
-c1:"Click the call button at the bottom right of this page and allow microphone access.",c2:"Say \"English\" or \"Deutsch\" to choose your language.",c3:"Confirm your identity with your user ID and work email.",c4:"Tell Nina what you need, e.g. \"I want to open a ticket, my mouse is not working.\"",
-cn:"Use a headset in a quiet place for the best experience.",sh:"Service status",op:"Operational",pr:"Printing",
+c1:"Click the call button at the bottom right of this page and allow microphone access.",c2:"Say \"English\" or \"Deutsch\" to choose your language.",c3:"Confirm your identity with your work email, user ID and registered phone number.",c4:"Tell Nina what you need, e.g. \"I want to open a ticket, my mouse is not working.\"",
+cn:"Use a headset in a quiet place for the best experience.",xh:"Chat with Nina",xp:"Prefer typing? Nina handles the same requests in chat, in English or German.",x1:"Click \"Start chat\" (or the chat bubble at the bottom right).",x2:"Choose your language and verify with your work email, user ID and registered phone number.",x3:"Ask Nina to check, open, update or close a ticket.",xb:"Start chat",soon:"Coming soon",live:"Live",up:"Registered phone",sh:"Service status",op:"Operational",pr:"Printing",
 uh:"Demo accounts",ud:"This portal is a demonstration environment. Use one of these test identities when Nina asks you to verify:",un:"Name",ui:"User ID",ue:"Work email",
 tip:"Say the email naturally, e.g. \"alex dot miller at example dot com\". Ticket numbers can be read digit by digit.",
 foot:"IntraCore Solutions Service Portal: demonstration environment built on NiCE Cognigy. All users and tickets are test data."},
@@ -118,8 +131,8 @@ de:{portal:"IntraCore Service-Portal",n1:"Start",n2:"Wissensdatenbank",n3:"Meine
 h1:"Wie können wir Ihnen heute helfen?",sub:"Melden Sie ein IT- oder Facility-Problem, verfolgen Sie ein Ticket oder sprechen Sie mit Nina, unserer virtuellen Service-Desk-Mitarbeiterin.",ph:"Hilfe suchen, z. B. VPN, Drucker, Passwort",go:"Suchen",
 t1:"Problem melden",t1d:"Etwas funktioniert nicht? Eröffnen Sie ein Ticket.",t2:"Etwas anfordern",t2d:"Neue Hardware, Software oder Zugänge.",t3:"Meine Tickets",t3d:"Status prüfen, Notiz hinzufügen oder Ticket schließen.",t4:"Wissensdatenbank",t4d:"Antworten auf häufige IT- und Facility-Fragen.",
 ch:"Service Desk anrufen",cp:"Sprechen Sie direkt im Browser mit Nina, unserer virtuellen Mitarbeiterin, auf Deutsch oder Englisch.",
-c1:"Klicken Sie unten rechts auf den Anruf-Button und erlauben Sie den Mikrofonzugriff.",c2:"Sagen Sie \"English\" oder \"Deutsch\", um Ihre Sprache zu wählen.",c3:"Bestätigen Sie Ihre Identität mit Benutzer-ID und geschäftlicher E-Mail.",c4:"Sagen Sie Nina, was Sie brauchen, z. B. \"Ich möchte ein Ticket eröffnen, meine Maus funktioniert nicht.\"",
-cn:"Für die beste Qualität ein Headset in ruhiger Umgebung verwenden.",sh:"Servicestatus",op:"In Betrieb",pr:"Drucken",
+c1:"Klicken Sie unten rechts auf den Anruf-Button und erlauben Sie den Mikrofonzugriff.",c2:"Sagen Sie \"English\" oder \"Deutsch\", um Ihre Sprache zu wählen.",c3:"Bestätigen Sie Ihre Identität mit geschäftlicher E-Mail, Benutzer-ID und registrierter Telefonnummer.",c4:"Sagen Sie Nina, was Sie brauchen, z. B. \"Ich möchte ein Ticket eröffnen, meine Maus funktioniert nicht.\"",
+cn:"Für die beste Qualität ein Headset in ruhiger Umgebung verwenden.",xh:"Mit Nina chatten",xp:"Lieber schreiben? Nina bearbeitet dieselben Anliegen im Chat, auf Deutsch oder Englisch.",x1:"Klicken Sie auf \"Chat starten\" (oder die Chat-Blase unten rechts).",x2:"Wählen Sie Ihre Sprache und bestätigen Sie Ihre Identität mit E-Mail, Benutzer-ID und registrierter Telefonnummer.",x3:"Bitten Sie Nina, ein Ticket zu prüfen, zu eröffnen, zu ergänzen oder zu schließen.",xb:"Chat starten",soon:"Demnächst",live:"Live",up:"Registrierte Telefonnummer",sh:"Servicestatus",op:"In Betrieb",pr:"Drucken",
 uh:"Demo-Konten",ud:"Dieses Portal ist eine Demo-Umgebung. Verwenden Sie eine dieser Testidentitäten, wenn Nina Sie zur Verifizierung auffordert:",un:"Name",ui:"Benutzer-ID",ue:"Geschäftliche E-Mail",
 tip:"Nennen Sie die E-Mail ganz natürlich, z. B. \"alex Punkt miller ät example Punkt com\". Ticketnummern können Ziffer für Ziffer genannt werden.",
 foot:"IntraCore Solutions Service-Portal: Demo-Umgebung auf Basis von NiCE Cognigy. Alle Benutzer und Tickets sind Testdaten."}};
@@ -129,9 +142,33 @@ document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=T[l][e.dataset.p
 try{localStorage.setItem("lang",l)}catch(e){}}
 let L="en";try{L=localStorage.getItem("lang")||"en"}catch(e){}setLang(L);
 </script>
-<script src="https://github.com/Cognigy/click-to-call-widget/releases/latest/download/webRTCWidget.js"></script>
 <script>
-addEventListener("load",()=>{if(window.initWebRTCWidget){window.initWebRTCWidget("https://cognigy-endpoint-na1.nicecxone.com/abea7b967907d257673de2037fa8336c89c13a3b42a0d3e97ea78924acfd0651")}});
+/* ===== Configuration: the only lines to edit =====
+   WEBCHAT_URL : Cognigy Webchat v3 endpoint URL (Endpoints > your Webchat endpoint > Endpoint URL). Leave "" until it exists.
+   CALL_URL    : Voice Gateway endpoint URL used by the click-to-call widget.
+   CALL_ENABLED: set to true after "Set Up Click To Call Integration" has been completed in Cognigy. */
+const WEBCHAT_URL = "";
+const CALL_URL = "https://cognigy-endpoint-na1.nicecxone.com/abea7b967907d257673de2037fa8336c89c13a3b42a0d3e97ea78924acfd0651";
+const CALL_ENABLED = false;
+
+function loadScript(src){return new Promise((ok,fail)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=fail;document.body.appendChild(s);});}
+function markLive(id){const p=document.getElementById(id);p.className="pill on";p.dataset.t="live";p.textContent=T[document.documentElement.lang||"en"].live;}
+
+if (WEBCHAT_URL) {
+  loadScript("https://github.com/Cognigy/Webchat/releases/latest/download/webchat.js").then(()=>
+    window.initWebchat(WEBCHAT_URL)
+  ).then(wc=>{
+    window.cognigyWebchat=wc;
+    const b=document.getElementById("chatBtn"); b.disabled=false;
+    b.onclick=()=>{ try{ wc.open(); }catch(e){ console.warn("Webchat open failed",e); } };
+    markLive("chatPill");
+  }).catch(e=>console.warn("Webchat could not be loaded",e));
+}
+if (CALL_ENABLED) {
+  loadScript("https://github.com/Cognigy/click-to-call-widget/releases/latest/download/webRTCWidget.js").then(()=>{
+    if (window.initWebRTCWidget) { window.initWebRTCWidget(CALL_URL); markLive("callPill"); }
+  }).catch(e=>console.warn("Call widget could not be loaded",e));
+}
 </script>
 </body>
 </html>
