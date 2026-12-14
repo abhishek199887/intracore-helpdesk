@@ -156,7 +156,7 @@ function loadScript(src){return new Promise((ok,fail)=>{const s=document.createE
 function markLive(id){const p=document.getElementById(id);p.className="pill on";p.dataset.t="live";p.textContent=T[document.documentElement.lang||"en"].live;}
 
 if (WEBCHAT_URL) {
-  loadScript("https://github.com/Cognigy/Webchat/releases/latest/download/webchat.js").then(()=>
+  loadScript("webchat.js").then(()=>
     window.initWebchat(WEBCHAT_URL)
   ).then(wc=>{
     window.cognigyWebchat=wc;
@@ -166,7 +166,7 @@ if (WEBCHAT_URL) {
   }).catch(e=>console.warn("Webchat could not be loaded",e));
 }
 if (CALL_ENABLED) {
-  loadScript("https://github.com/Cognigy/click-to-call-widget/releases/latest/download/webRTCWidget.js").then(()=>{
+  loadScript("webRTCWidget.js").then(()=>{
     if (window.initWebRTCWidget) { window.initWebRTCWidget(CALL_URL); markLive("callPill"); }
   }).catch(e=>console.warn("Call widget could not be loaded",e));
 }
