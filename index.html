@@ -166,8 +166,9 @@ if (WEBCHAT_URL) {
   }).catch(e=>console.warn("Webchat could not be loaded",e));
 }
 if (CALL_ENABLED) {
-  loadScript("webRTCWidget.js").then(()=>{
-    if (window.initWebRTCWidget) { window.initWebRTCWidget(CALL_URL); markLive("callPill"); }
+  window.__COGNIGY_WEBRTC_CONFIG__ = {STATIC_FILES_URL_WITH_PROTOCOL:"https://cognigy-static-na1.nicecxone.com",ENDPOINT_BASE_URL_WITH_PROTOCOL:"https://cognigy-endpoint-na1.nicecxone.com"};
+  loadScript("https://cognigy-static-na1.nicecxone.com/webrtc/webRTCWidget.js").then(()=>{
+    if (window.initWebRTCWidget) { window.initWebRTCWidget(CALL_URL,{}); markLive("callPill"); }
   }).catch(e=>console.warn("Call widget could not be loaded",e));
 }
 </script>
