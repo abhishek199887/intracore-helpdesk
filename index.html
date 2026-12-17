@@ -166,10 +166,18 @@ if (WEBCHAT_URL) {
   }).catch(e=>console.warn("Webchat could not be loaded",e));
 }
 if (CALL_ENABLED) {
-  window.__COGNIGY_WEBRTC_CONFIG__ = {STATIC_FILES_URL_WITH_PROTOCOL:"https://cognigy-static-na1.nicecxone.com",ENDPOINT_BASE_URL_WITH_PROTOCOL:"https://cognigy-endpoint-na1.nicecxone.com"};
-  loadScript("https://cognigy-static-na1.nicecxone.com/webrtc/webRTCWidget.js").then(()=>{
-    if (window.initWebRTCWidget) { window.initWebRTCWidget(CALL_URL,{}); markLive("callPill"); }
-  }).catch(e=>console.warn("Call widget could not be loaded",e));
+  const DEMO="https://cognigy-static-na1.nicecxone.com/webrtc/?token="+CALL_URL.split("/").pop();
+  const btn=document.createElement("button");
+  btn.type="button";btn.textContent="Call Nina";
+  btn.style.cssText="position:fixed;left:16px;bottom:16px;z-index:9998;background:#0b6e75;color:#fff;border:0;border-radius:999px;padding:14px 22px;font:600 15px system-ui,sans-serif;box-shadow:0 4px 14px #0004;cursor:pointer";
+  const box=document.createElement("div");
+  box.style.cssText="position:fixed;left:16px;bottom:72px;z-index:9999;width:360px;max-width:calc(100vw - 32px);height:440px;max-height:calc(100vh - 100px);background:#fff;border:1px solid #dfe3e8;border-radius:10px;box-shadow:0 8px 30px #0004;overflow:hidden;display:none";
+  btn.onclick=()=>{
+    if(!box.firstChild){const f=document.createElement("iframe");f.src=DEMO;f.allow="microphone; autoplay";f.title="Call Nina";f.style.cssText="border:0;width:100%;height:100%";box.appendChild(f);}
+    const open=box.style.display==="none";box.style.display=open?"block":"none";btn.textContent=open?"Close call":"Call Nina";
+    if(!open){box.innerHTML="";}
+  };
+  document.body.appendChild(box);document.body.appendChild(btn);markLive("callPill");
 }
 </script>
 </body>
